@@ -1,0 +1,41 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     
+<div class="container">
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <button type="submit">Login</button>
+        <p>Don't Have an account?<a href="sign-up.html">Sign-Up</a></p>
+    </form>
+    <div id="flash" style="color: red; margin-top: 1rem;"></div>
+    <script>
+fetch('/flash')
+    .then(r => r.json())
+    .then(data => {
+        if (data && Array.isArray(data.messages) && data.messages.length) {
+            document.getElementById('flash').textContent = data.messages.join('\n');
+        }
+    })
+    .catch(() => {});
+
+fetch('/api/events')
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error('Error fetching events:', error));
+    </script>
+    </body>
+</html>

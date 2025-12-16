@@ -1,0 +1,93 @@
+<DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management App</title>
+    <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <header>
+             <ul>
+                            <img src="gallery/eventcreate.avif" alt="logo" class="logo">
+
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/event">Create Event</a></li>
+            <li><a href="/view">View Events</a></li>
+            <li><a href="/search">Search</a></li>
+            <li><a href="/delete">Delete</a></li>
+            <li><a href="/logout" style="color:red">Log Out</a></li>
+             </ul>
+        </header>
+    <h2>Event List</h2>
+<table class="event-table">
+    <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Event Date</th>
+            <th>Event Time</th>
+            <th>Event Location</th>
+            <th>Event Description</th>
+        </tr>
+
+    </thead>
+    <tbody id="eventTableBody">
+    </tbody>
+
+<script>
+async function loadEvents() {
+    try {
+        const response = await fetch('/api/events');
+        const events = await response.json();
+
+        console.log(events);
+
+        const tbody = document.getElementById('eventTableBody');
+        tbody.innerHTML = ''; 
+
+        events.forEach(event => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${event.EventName}</td>
+                <td>${event.EventDate}</td>
+                <td>${event.EventTime}</td>
+                <td>${event.EventLocation}</td>
+                <td>${event.EventDescription}</td>
+                <td>
+                    <button onclick="deleteEvent(${event.Id})">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error('Error loading events:', error);
+        alert('Failed to load events.');
+    }
+}
+
+async function deleteEvent(id) {
+    if (!confirm('Are you sure you want to delete this event?')) return;
+
+    try {
+        const response = await fetch(`/api/events/${id}`, { method: 'DELETE' });
+        if (response.ok) {
+            alert('Event deleted successfully!');
+            loadEvents(); 
+        } else {
+            const data = await response.json();
+            alert(data.error || 'Failed to delete event.');
+        }
+    } catch (error) {
+        console.error('Error deleting event:', error);
+        alert('Failed to delete event.');
+    }
+}
+
+window.addEventListener('DOMContentLoaded', loadEvents);
+</script>
+
+
+    </body>
+</html>

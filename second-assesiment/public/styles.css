@@ -1,0 +1,166 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+.container{
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    display: grid;
+    gap: 15px;
+    grid-template:columns 1fr;  
+}
+ul{
+    text-align: center;
+    margin-bottom: 20px;
+    background-color: #1a1e21;
+    color: #fff;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 10px;
+    box-shadow: 0 5px 5px rgba(0,0,0,0.2); 
+   
+}
+ul li{
+    display: inline;
+    margin: 0 15px;
+    font-size: 18px;
+    text-decoration: none;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+ul li a{
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+         margin-left: 70px;
+
+}
+ul li :hover{
+background-color: #ffffff;
+color: #000000;
+border-radius: 5px;
+transition: 0.9s;
+}   
+label{
+    display: block;
+    font-weight: bold;
+}
+input[type="text"], 
+input[type="date"],
+input[type="time"],
+input[type="password"],
+input[type="email"],
+textarea{
+    width: 100%; 
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;    
+    border-radius: 5px;
+    font-size: 16px;
+}
+button{
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: #218838;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td{
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+/*dashboard page styles*/
+.dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+.dashboard-footer{
+      text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+            margin-top: 20px;
+}
+/*Dashboard page styles*/
+.logout{
+    align-items:center;
+    text-align:center;
+}
+.logout p{
+    color:rgb(255, 0, 0);
+}
+.logout p a{
+    color:rgb(255, 255, 255);
+    text-decoration: none;
+    font-size:2rem;
+    border-radius:5px;
+    background-color:rgb(100, 96, 96);
+    cursor:pointer;
+}
+.logout p a:hover{
+background-color:rgb(150, 92, 92)
+}
+
+@media screen and (max-width:600px){
+body{
+        padding: 10px;
+    }
+    ul{
+        text-align:right;
+    }
+
+    ul li{
+        display: block;
+        margin: 5px 0;
+
+    }
+
+    .container{
+        padding: 15px;
+    }
+
+    table, th, td{
+        font-size: 14px;
+    }
+
+    button{
+        font-size: 14px;
+    }
+
+    .dashboard-container{
+        grid-template-columns: 1fr; /* stack dashboard cards */
+    }
+
+    .logout p a{
+        font-size: 1.2rem;
+        padding: 8px 12px;
+    }
+}

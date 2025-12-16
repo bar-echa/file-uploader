@@ -1,0 +1,69 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Events</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <header>
+             <ul>
+                            <img src="gallery/eventcreate.avif" alt="logo" class="logo">
+
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/event">Create Event</a></li>
+            <li><a href="/view">View Events</a></li>
+            <li><a href="/search">Search</a></li>
+            <li><a href="/delete">Delete</a></li>
+            <li><a href="/logout" style="color:red">Log Out</a></li>
+             </ul>
+        </header>
+    <h2>Event List</h2>
+<table class="event-table">
+    <thead>
+        <tr>
+            <th>Event Name</th>
+            <th>Event Date</th>
+            <th>Event Time</th>
+            <th>Event Location</th>
+            <th>Event Description</th>
+        </tr>
+    </thead>
+    <tbody id="eventTableBody">
+        <!-- Event rows will be populated here -->
+    </tbody>
+
+<script>
+    async function loadEvents() {
+        try{
+            const res = await fetch('/api/events');
+            const events = await res.json();
+
+            const tableBody = document.querySelector('#eventTableBody');
+            tableBody.innerHTML = '';
+
+            events.forEach(event => {
+                const row = document.createElement('tr');
+
+                row.innerHTML = `
+
+                <td>${event.EventName}</td>
+                <td>${event.EventDate}</td>
+                <td>${event.EventTime}</td>
+                <td>${event.EventLocation}</td>
+                <td>${event.EventDescription}</td>
+
+                `;
+
+                tableBody.appendChild(row);
+            });
+        } catch (error) {
+            console.error('Error loading events:', error);
+        }
+    }
+    loadEvents();
+    </script>
+</body>
+</html>

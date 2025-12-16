@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "connect-flash": "^0.1.1",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mssql": "^12.1.0",
+    "nodemon": "^3.1.11",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "path": "^0.12.7",
+    "url": "^0.11.4"
+  },
+  "name": "second-assesiment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

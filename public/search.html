@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Events</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <ul>
+                        <img src="gallery/eventcreate.avif" alt="logo" class="logo">
+
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/event">Create Event</a></li>
+            <li><a href="/view">View Events</a></li>
+            <li><a href="/search">Search</a></li>
+                        <li><a href="/delete">Delete</a></li>
+
+            <li><a href="/logout" style="color:red">Log Out</a></li>
+        </ul>
+    </header>
+
+    <div class="container">
+        <h1>Search Events</h1>
+        <form id="searchForm">
+            <label for="searchQuery">Enter Event Name</label>
+            <input type="text" id="searchQuery" name="searchQuery" placeholder="Search...">
+            <button type="submit">Search</button>
+        </form>
+
+        <h2>Results:</h2>
+        <table id="resultsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Location</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="dashboard-footer">
+        &copy; 2025 Event Management App. All rights reserved.
+    </footer>
+
+    <script>
+        const form = document.getElementById('searchForm');
+        const resultsTable = document.getElementById('resultsTable').getElementsByTagName('tbody')[0];
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const query = document.getElementById('searchQuery').value.trim();
+            if(!query) return;
+
+            try {
+                const res = await fetch(`/api/events`);
+                const events = await res.json();
+
+                // Filter events based on query
+                const filtered = events.filter(ev =>
+                    ev.EventName.toLowerCase().includes(query.toLowerCase()) ||
+                    ev.EventDate.includes(query) ||
+                    ev.EventLocation.toLowerCase().includes(query.toLowerCase())
+                );
+
+                resultsTable.innerHTML = '';
+
+                if(filtered.length === 0){
+                    resultsTable.innerHTML = '<tr><td colspan="6">No events found.</td></tr>';
+                    return;
+                }
+
+                filtered.forEach(ev => {
+                    const row = resultsTable.insertRow();
+                    row.insertCell(0).innerText = ev.id;
+                    row.insertCell(1).innerText = ev.EventName;
+                    row.insertCell(2).innerText = ev.EventDate;
+                    row.insertCell(3).innerText = ev.EventTime;
+                    row.insertCell(4).innerText = ev.EventLocation;
+                    row.insertCell(5).innerText = ev.EventDescription;
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <header>
+             <ul>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/event">Create Event</a></li>
+            <li><a href="/view">View Events</a></li>
+            <li><a href="/search">Search</a></li>
+            <li><a href="/logout" style="color:red">Log Out</a></li>
+             </ul>
+        </header>
+<div class="container"> 
+    <h2>Create New Event</h2>
+    <form method="POST" action="/event">
+
+
+<label>Event Name</label>
+<input type="text" name="eventName" id="eventName" />
+<label>Event Date</label>
+<input type="text" name="eventDate" id="eventDate" />
+
+<label>Event Time</label>
+<input type="text"  name="eventTime"  id="eventTime" />
+<label>Event Location</label>
+<input type="text"name="eventLocation"  id="eventLocation" />
+<label>Event Description</label>
+<textarea id="eventDescription" name="eventDescription" type="text"></textarea>
+<button type="submit" id="createEventBtn">Create Event</button>
+</form>
+</div>  
+</body>
+</html>
